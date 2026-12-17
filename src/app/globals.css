@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f5ef;
+  --ink: #1c201c;
+  --acid: #b8f244;
+  --muted: #6c7268;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #d9ff8c; color: #17200e; }
+
+.editorial { font-family: Iowan Old Style, Baskerville, "Times New Roman", serif; }
+.text-balance { text-wrap: balance; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.thin-scrollbar { scrollbar-width: thin; scrollbar-color: #cdd1c6 transparent; }
+
+.grid-paper {
+  background-image: linear-gradient(rgba(28,32,28,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(28,32,28,.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.dot-paper {
+  background-image: radial-gradient(rgba(28,32,28,.13) .8px, transparent .8px);
+  background-size: 18px 18px;
+}
+.glass { background: rgba(255,255,255,.72); backdrop-filter: blur(18px); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-toast-in { animation: toast-in .28s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in .65s cubic-bezier(.2,.75,.25,1) both; }
+
+@keyframes float-sheet {
+  0%,100% { transform: translate3d(0,0,0) rotate(var(--sheet-rotate, 0deg)); }
+  50% { transform: translate3d(0,-10px,0) rotate(var(--sheet-rotate, 0deg)); }
+}
+.float-sheet { animation: float-sheet 5s ease-in-out infinite; }
+
+@keyframes orbit-dash { to { stroke-dashoffset: -40; } }
+.orbit-dash { animation: orbit-dash 4s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin .85s linear infinite; }
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(220%); }
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+.drop-active { transform: scale(1.008); border-color: #7eaa24 !important; background-color: #f5ffe4 !important; }
+.page-dragging { opacity: .35; transform: scale(.95) rotate(2deg); }
+.page-drag-over { outline: 3px solid #9ac93b; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
